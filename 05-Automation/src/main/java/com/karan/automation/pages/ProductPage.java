@@ -1,6 +1,7 @@
 package com.karan.automation.pages;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -27,6 +28,12 @@ public class ProductPage {
     private By productAvailability = By.xpath("//div[@class='product-information']//p[contains(.,'Availability:')]");
     private By productCondition = By.xpath("//div[@class='product-information']//p[contains(.,'Condition:')]");
     private By productBrand = By.xpath("//div[@class='product-information']//p[contains(.,'Brand:')]");
+
+    // Search
+    private By searchBox = By.id("search_product");
+    private By searchButton = By.id("submit_search");
+    private By searchedProduct = By.xpath("//h2[normalize-space()='Searched Products']");
+    private By productCards = By.cssSelector(".features_items .single-products .productinfo");
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
@@ -73,5 +80,41 @@ public class ProductPage {
                 && availability.contains("In Stock")
                 && condition.contains("New")
                 && brand.contains("Polo");
+    }
+
+    public void searchProduct(String keyword) {
+        WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(searchBox));
+        input.clear();
+        input.sendKeys(keyword);
+
+        WebElement button = wait.until(ExpectedConditions.presenceOfElementLocated(searchButton));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
+    }
+
+    public boolean searchedProductVisible() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(searchedProduct)).isDisplayed();
+    }
+
+    public boolean verifyAllSearchedProductsVisible(String keyword) {
+        List<WebElement> cards = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(productCards));
+
+        if (cards.isEmpty()) {
+            System.out.println("No products found for search");
+            return false;
+        }
+
+        System.out.println("Products found: " + cards.size());
+
+        for (WebElement card : cards) {
+            String text = card.getText().toLowerCase();
+            System.out.println("Product: " + text.replace("\n", " | "));
+
+            if (!card.isDisplayed() || !text.contains(keyword.toLowerCase())) {
+                System.out.println("FAILED on product: " + text);
+                return false;
+            }
+        }
+        return true;
     }
 }
