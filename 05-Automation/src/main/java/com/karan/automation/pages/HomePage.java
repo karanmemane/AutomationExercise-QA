@@ -1,13 +1,13 @@
-
 package com.karan.automation.pages;
 
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import java.time.Duration;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class HomePage {
 
@@ -15,6 +15,9 @@ public class HomePage {
     private WebDriverWait wait;
 
     private By signupLoginButton = By.linkText("Signup / Login");
+    private By productsLink = By.cssSelector("#header a[href='/products']");
+    private By contactUsLink = By.cssSelector("#header a[href='/contact_us']");
+    private By testCasesLink = By.cssSelector("#header a[href='/test_cases']");
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -30,21 +33,20 @@ public class HomePage {
     }
 
     public void clickSignupLogin() {
-        wait.until(
-            ExpectedConditions.elementToBeClickable(signupLoginButton)
-        ).click();
+        wait.until(ExpectedConditions.elementToBeClickable(signupLoginButton)).click();
     }
 
     public void clickContactUs() {
-        By contactUsButton = By.xpath("//*[@id=\"header\"]/div/div/div/div[2]/div/ul/li[8]/a");
-        wait.until(
-            ExpectedConditions.elementToBeClickable(contactUsButton)
-        ).click();
+        wait.until(ExpectedConditions.elementToBeClickable(contactUsLink)).click();
     }
 
-    
     public void clickTestCases() {
-        WebElement testCasesHeading = driver.findElement(By.xpath("//*[@id=\"header\"]/div/div/div/div[2]/div/ul/li[5]/a"));
-        testCasesHeading.click();
+        wait.until(ExpectedConditions.elementToBeClickable(testCasesLink)).click();
+    }
+
+    public void clickProduct() {
+        WebElement products = wait.until(ExpectedConditions.presenceOfElementLocated(productsLink));
+        // JS click avoids ad overlays intercepting the click on this site
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", products);
     }
 }
