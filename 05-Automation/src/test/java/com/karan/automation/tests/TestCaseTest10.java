@@ -13,7 +13,7 @@ public class TestCaseTest10 extends BaseTest {
 
         System.out.println("Test Case 10: Verify Subscription in home page");
 
-        HomePage homePage = new HomePage();
+        HomePage homePage = new HomePage(driver);
 
         homePage.openHomePage();
 

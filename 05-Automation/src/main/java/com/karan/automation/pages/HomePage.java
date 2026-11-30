@@ -1,3 +1,4 @@
+
 package com.karan.automation.pages;
 
 import java.time.Duration;
@@ -14,72 +15,87 @@ public class HomePage {
     private WebDriver driver;
     private WebDriverWait wait;
 
+    // Home Page Locators
     private By signupLoginButton = By.linkText("Signup / Login");
     private By productsLink = By.cssSelector("#header a[href='/products']");
     private By contactUsLink = By.cssSelector("#header a[href='/contact_us']");
     private By testCasesLink = By.cssSelector("#header a[href='/test_cases']");
+
+    // Subscription Locators
     private By subscriptionHeading = By.xpath("//h2[contains(text(),'Subscription')]");
     private By subscribeEmailBox = By.id("susbscribe_email");
     private By sendButton = By.cssSelector("#subscribe button");
     private By successSubscribe = By.id("success-subscribe");
 
-    public HomePage() {
+    // Constructor
+    public HomePage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    // Open Home Page
     public void openHomePage() {
         driver.get("https://automationexercise.com/");
     }
 
+    // Verify Home Page
     public boolean isHomePageVisible() {
         return driver.getTitle().contains("Automation Exercise");
     }
 
+    // Click Signup / Login
     public void clickSignupLogin() {
         wait.until(ExpectedConditions.elementToBeClickable(signupLoginButton)).click();
     }
 
+    // Click Contact Us
     public void clickContactUs() {
         wait.until(ExpectedConditions.elementToBeClickable(contactUsLink)).click();
     }
 
+    // Click Test Cases
     public void clickTestCases() {
         wait.until(ExpectedConditions.elementToBeClickable(testCasesLink)).click();
     }
 
+    // Click Products
     public void clickProduct() {
-        WebElement products = wait.until(ExpectedConditions.presenceOfElementLocated(productsLink));
-        // JS click avoids ad overlays intercepting the click on this site
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", products);
+        WebElement products = wait.until(
+                ExpectedConditions.presenceOfElementLocated(productsLink));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", products);
     }
 
+    // Verify Subscription Heading
     public boolean isSubscriptionHeadingVisible() {
         return wait.until(
-            ExpectedConditions.visibilityOfElementLocated(subscriptionHeading)
-    ).isDisplayed();
+                ExpectedConditions.visibilityOfElementLocated(subscriptionHeading)
+        ).isDisplayed();
     }
 
+    // Enter Subscription Email
     public void subscribeEmail(String email) {
         WebElement input = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(subscribeEmailBox)
-    );
+                ExpectedConditions.visibilityOfElementLocated(subscribeEmailBox));
 
         input.clear();
         input.sendKeys(email);
     }
 
-    public void sendButtonSubscribemail(){
+    // Click Subscribe Button
+    public void sendButtonSubscribemail() {
         WebElement button = wait.until(
-            ExpectedConditions.elementToBeClickable(sendButton)
-    );
+                ExpectedConditions.elementToBeClickable(sendButton));
 
-    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", button);
     }
 
+    // Verify Subscription Success Message
     public boolean successSubscribeMessageVisible() {
         return wait.until(
-            ExpectedConditions.visibilityOfElementLocated(successSubscribe)
-    ).isDisplayed();
+                ExpectedConditions.visibilityOfElementLocated(successSubscribe)
+        ).isDisplayed();
     }
 }

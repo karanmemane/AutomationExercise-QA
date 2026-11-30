@@ -11,7 +11,7 @@ public class TestCaseTest02 extends BaseTest {
     @Test
     public void testCase02() {
 
-        HomePage homePage = new HomePage();
+        HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
         AccountPage accountPage = new AccountPage(driver);
         System.out.println(

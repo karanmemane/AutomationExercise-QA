@@ -14,7 +14,7 @@ public class TestCaseTest07 extends BaseTest {
 
         System.out.println("Test Case 7: Verify Test Cases Page");
 
-        HomePage homePage = new HomePage();
+        HomePage homePage = new HomePage(driver);
         TestCasesPage testCasesPage = new TestCasesPage(driver);
 
         homePage.openHomePage();

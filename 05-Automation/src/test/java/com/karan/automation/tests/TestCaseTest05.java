@@ -13,7 +13,7 @@ public class TestCaseTest05 extends BaseTest {
 
         System.out.println("Test Case 5: Register User with existing email");
 
-        HomePage homePage = new HomePage();
+        HomePage homePage = new HomePage(driver);
         SignupPage signupPage = new SignupPage(driver);
 
         homePage.openHomePage();
