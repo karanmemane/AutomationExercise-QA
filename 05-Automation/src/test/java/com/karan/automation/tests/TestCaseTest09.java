@@ -13,7 +13,7 @@ public class TestCaseTest09 extends BaseTest {
 
         System.out.println("Test Case 9: Search Product");
 
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         ProductPage productPage = new ProductPage(driver);
 
         homePage.openHomePage();

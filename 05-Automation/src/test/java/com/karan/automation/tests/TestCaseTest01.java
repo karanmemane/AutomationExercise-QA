@@ -18,7 +18,7 @@ public class TestCaseTest01 extends BaseTest {
         );
 
         // Initialize Page Objects
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         SignupPage signupPage = new SignupPage(driver);
         AccountPage accountPage = new AccountPage(driver);
 

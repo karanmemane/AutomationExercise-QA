@@ -10,7 +10,7 @@ public class TestCaseTest03 extends BaseTest {
 
     @Test
     public void testCase03() {
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         LoginPage loginPage = new LoginPage(driver);
 
         homePage.openHomePage();

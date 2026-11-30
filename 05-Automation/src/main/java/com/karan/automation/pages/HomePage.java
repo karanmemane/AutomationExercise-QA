@@ -18,8 +18,12 @@ public class HomePage {
     private By productsLink = By.cssSelector("#header a[href='/products']");
     private By contactUsLink = By.cssSelector("#header a[href='/contact_us']");
     private By testCasesLink = By.cssSelector("#header a[href='/test_cases']");
+    private By subscriptionHeading = By.xpath("//h2[contains(text(),'Subscription')]");
+    private By subscribeEmailBox = By.id("susbscribe_email");
+    private By sendButton = By.cssSelector("#subscribe button");
+    private By successSubscribe = By.id("success-subscribe");
 
-    public HomePage(WebDriver driver) {
+    public HomePage() {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
@@ -48,5 +52,34 @@ public class HomePage {
         WebElement products = wait.until(ExpectedConditions.presenceOfElementLocated(productsLink));
         // JS click avoids ad overlays intercepting the click on this site
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", products);
+    }
+
+    public boolean isSubscriptionHeadingVisible() {
+        return wait.until(
+            ExpectedConditions.visibilityOfElementLocated(subscriptionHeading)
+    ).isDisplayed();
+    }
+
+    public void subscribeEmail(String email) {
+        WebElement input = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(subscribeEmailBox)
+    );
+
+        input.clear();
+        input.sendKeys(email);
+    }
+
+    public void sendButtonSubscribemail(){
+        WebElement button = wait.until(
+            ExpectedConditions.elementToBeClickable(sendButton)
+    );
+
+    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
+    }
+
+    public boolean successSubscribeMessageVisible() {
+        return wait.until(
+            ExpectedConditions.visibilityOfElementLocated(successSubscribe)
+    ).isDisplayed();
     }
 }

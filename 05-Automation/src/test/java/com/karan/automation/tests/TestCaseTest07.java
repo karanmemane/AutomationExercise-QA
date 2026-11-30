@@ -14,10 +14,11 @@ public class TestCaseTest07 extends BaseTest {
 
         System.out.println("Test Case 7: Verify Test Cases Page");
 
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         TestCasesPage testCasesPage = new TestCasesPage(driver);
 
         homePage.openHomePage();
+
         Assert.assertTrue(homePage.isHomePageVisible(),
                 "Home page is not visible!");
 
