@@ -14,8 +14,8 @@ public class TestCaseTest08 extends BaseTest {
 
         System.out.println("Test Case 8: Verify All Products and Product Detail Page");
 
-        HomePage homePage = new HomePage();
-        ProductPage productPage = new ProductPage();
+        HomePage homePage = new HomePage(driver);
+        ProductPage productPage = new ProductPage(driver);
 
         homePage.openHomePage();
 
