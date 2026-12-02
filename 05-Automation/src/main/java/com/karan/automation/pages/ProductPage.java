@@ -1,3 +1,4 @@
+
 package com.karan.automation.pages;
 
 import java.time.Duration;
@@ -7,60 +8,132 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.JavascriptExecutor;
 public class ProductPage {
 
     private WebDriver driver;
     private WebDriverWait wait;
+    private Actions actions;
 
     // All Products page
-    private By allProductsHeading = By.xpath("//h2[normalize-space()='All Products']");
-    private By productsList = By.cssSelector(".features_items");
-    private By firstViewProduct = By.xpath("(//a[contains(text(),'View Product')])[1]");
+    private By allProductsHeading =
+            By.xpath("//h2[normalize-space()='All Products']");
+
+    private By productsList =
+            By.cssSelector(".features_items");
+
+    private By firstViewProduct =
+            By.xpath("(//a[contains(text(),'View Product')])[1]");
 
     // Product detail page
-    private By productInformation = By.cssSelector(".product-information");
-    private By productName = By.cssSelector(".product-information h2");
-    private By productCategory = By.cssSelector(".product-information p");
-    private By productPrice = By.cssSelector(".product-information > span > span");
-    private By productAvailability = By.xpath("//div[@class='product-information']//p[contains(.,'Availability:')]");
-    private By productCondition = By.xpath("//div[@class='product-information']//p[contains(.,'Condition:')]");
-    private By productBrand = By.xpath("//div[@class='product-information']//p[contains(.,'Brand:')]");
+    private By productInformation =
+            By.cssSelector(".product-information");
+
+    private By productName =
+            By.cssSelector(".product-information h2");
+
+    private By productCategory =
+            By.cssSelector(".product-information p");
+
+    private By productPrice =
+            By.cssSelector(".product-information > span > span");
+
+    private By productAvailability =
+            By.xpath("//div[@class='product-information']//p[contains(.,'Availability:')]");
+
+    private By productCondition =
+            By.xpath("//div[@class='product-information']//p[contains(.,'Condition:')]");
+
+    private By productBrand =
+            By.xpath("//div[@class='product-information']//p[contains(.,'Brand:')]");
 
     // Search
-    private By searchBox = By.id("search_product");
-    private By searchButton = By.id("submit_search");
-    private By searchedProduct = By.xpath("//h2[normalize-space()='Searched Products']");
-    private By productCards = By.cssSelector(".features_items .single-products .productinfo");
+    private By searchBox =
+            By.id("search_product");
 
+    private By searchButton =
+            By.id("submit_search");
+
+    private By searchedProduct =
+            By.xpath("//h2[normalize-space()='Searched Products']");
+
+    private By productCards =
+            By.cssSelector(".features_items .single-products .productinfo");
+
+    // Test Case 12 - Add Products to Cart
+    private By firstProductCard =
+            By.xpath("(//div[contains(@class,'single-products')])[1]");
+
+    private By secondProductCard =
+            By.xpath("(//div[contains(@class,'single-products')])[2]");
+
+    private By addToCartProduct1 =
+            By.xpath("(//div[@class='productinfo text-center']/a[contains(@class,'add-to-cart')])[1]");
+
+    private By addToCartProduct2 =
+            By.xpath("(//div[@class='productinfo text-center']/a[contains(@class,'add-to-cart')])[2]");
+
+    private By continueShoppingButton =
+            By.xpath("//button[normalize-space()='Continue Shopping']");
+
+    private By viewCartButton =
+            By.xpath("//a[normalize-space()='View Cart']");
+
+    // Constructor
     public ProductPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.actions = new Actions(driver);
     }
 
+    // Verify All Products heading
     public boolean allProductHeadingVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(allProductsHeading)).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(allProductsHeading)
+        ).isDisplayed();
     }
 
+    // Verify products list
     public boolean productsListVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(productsList)).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(productsList)
+        ).isDisplayed();
     }
 
+    // Click first View Product
     public void clickFirstViewProduct() {
-        WebElement link = wait.until(ExpectedConditions.presenceOfElementLocated(firstViewProduct));
-        // JS click avoids ad overlays intercepting the click on this site
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", link);
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+
+        WebElement link = wait.until(
+                ExpectedConditions.presenceOfElementLocated(firstViewProduct)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'});", link
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", link
+        );
     }
 
+    // Verify product information
     public boolean isProductInformationVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(productInformation)).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(productInformation)
+        ).isDisplayed();
     }
 
+    // Verify product details
     public boolean verifyProductDetails() {
-        String name = wait.until(ExpectedConditions.visibilityOfElementLocated(productName)).getText();
+
+        String name = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(productName)
+        ).getText();
+
         String category = driver.findElement(productCategory).getText();
         String price = driver.findElement(productPrice).getText();
         String availability = driver.findElement(productAvailability).getText();
@@ -82,22 +155,38 @@ public class ProductPage {
                 && brand.contains("Polo");
     }
 
+    // Search product
     public void searchProduct(String keyword) {
-        WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(searchBox));
+
+        WebElement input = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(searchBox)
+        );
+
         input.clear();
         input.sendKeys(keyword);
 
-        WebElement button = wait.until(ExpectedConditions.presenceOfElementLocated(searchButton));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
+        WebElement button = wait.until(
+                ExpectedConditions.presenceOfElementLocated(searchButton)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();", button
+        );
     }
 
+    // Verify searched products heading
     public boolean searchedProductVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(searchedProduct)).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(searchedProduct)
+        ).isDisplayed();
     }
 
+    // Verify all searched products
     public boolean verifyAllSearchedProductsVisible(String keyword) {
+
         List<WebElement> cards = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(productCards));
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(productCards)
+        );
 
         if (cards.isEmpty()) {
             System.out.println("No products found for search");
@@ -107,7 +196,9 @@ public class ProductPage {
         System.out.println("Products found: " + cards.size());
 
         for (WebElement card : cards) {
+
             String text = card.getText().toLowerCase();
+
             System.out.println("Product: " + text.replace("\n", " | "));
 
             if (!card.isDisplayed() || !text.contains(keyword.toLowerCase())) {
@@ -115,7 +206,62 @@ public class ProductPage {
                 return false;
             }
         }
+
         return true;
-        
     }
+
+    // Test Case 12 - Hover over first product and Add to Cart
+    public void addFirstProductToCart() {
+
+    WebElement product = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(firstProductCard));
+
+    actions.moveToElement(product).perform();
+
+    clickAddToCart(addToCartProduct1);
+}
+
+    // Test Case 12 - Continue Shopping
+    public void clickContinueShoppingButton1() {
+
+        WebElement button = wait.until(
+                ExpectedConditions.elementToBeClickable(continueShoppingButton)
+        );
+
+        button.click();
+    }
+
+    // Test Case 12 - Hover over second product and Add to Cart
+    public void addSecondProductToCart() {
+
+    WebElement product = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(secondProductCard));
+
+    actions.moveToElement(product).perform();
+
+    clickAddToCart(addToCartProduct2);
+}
+
+    // Test Case 12 - View Cart
+    public void clickViewCartButton() {
+
+        WebElement button = wait.until(
+                ExpectedConditions.elementToBeClickable(viewCartButton)
+        );
+
+        button.click();
+    }
+    private void clickAddToCart(By locator) {
+
+    WebElement button = wait.until(
+            ExpectedConditions.presenceOfElementLocated(locator));
+
+    ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].scrollIntoView({block: 'center'});", button);
+
+    wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+
+    ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].click();", button);
+}
 }

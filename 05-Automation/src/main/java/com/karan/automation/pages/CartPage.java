@@ -1,28 +1,77 @@
 
 package com.karan.automation.pages;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class CartPage {
 
     private WebDriver driver;
     private WebDriverWait wait;
 
+    // Constructor
     public CartPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    // Locators
-    private By cartHeading = By.xpath("//*[@id='cart_items']/div/div[1]/ol/li[2]");
-    private By subscriptionHeading = By.xpath("//h2[text()='Subscription']");
-    private By emailInput = By.id("susbscribe_email");
-    private By subscribeButton = By.id("subscribe");
-    private By successMessage = By.xpath("//div[@class='alert-success alert']");
+    // Cart page
+    private By cartHeading =
+            By.xpath("//*[@id='cart_items']/div/div[1]/ol/li[2]");
+
+    // Subscription
+    private By subscriptionHeading =
+            By.xpath("//h2[normalize-space()='Subscription']");
+
+    private By emailInput =
+            By.id("susbscribe_email");
+
+    private By subscribeButton =
+            By.id("subscribe");
+
+    private By successMessage =
+            By.id("success-subscribe");
+
+    // Test Case 12 - Cart products
+    private By firstProduct =
+            By.id("product-1");
+
+    private By secondProduct =
+            By.id("product-2");
+
+    // Product names
+    private By firstProductName =
+            By.xpath("//*[@id='product-1']//td[@class='cart_description']/h4/a");
+
+    private By secondProductName =
+            By.xpath("//*[@id='product-2']//td[@class='cart_description']/h4/a");
+
+    // Product prices
+    private By firstProductPrice =
+            By.xpath("//*[@id='product-1']//td[@class='cart_price']/p");
+
+    private By secondProductPrice =
+            By.xpath("//*[@id='product-2']//td[@class='cart_price']/p");
+
+    // Product quantities
+    private By firstProductQuantity =
+            By.xpath("//*[@id='product-1']//td[@class='cart_quantity']/button");
+
+    private By secondProductQuantity =
+            By.xpath("//*[@id='product-2']//td[@class='cart_quantity']/button");
+
+    // Product total prices
+    private By firstProductTotal =
+            By.xpath("//*[@id='product-1']//td[@class='cart_total']/p");
+
+    private By secondProductTotal =
+            By.xpath("//*[@id='product-2']//td[@class='cart_total']/p");
+
 
     // Verify cart page
     public boolean isCartHeadingVisible() {
@@ -31,11 +80,16 @@ public class CartPage {
         ).isDisplayed();
     }
 
+
     // Scroll to footer
     public void scrollToFooter() {
         JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
+
+        js.executeScript(
+                "window.scrollTo(0, document.body.scrollHeight);"
+        );
     }
+
 
     // Verify subscription heading
     public boolean isSubscriptionHeadingVisible() {
@@ -44,19 +98,104 @@ public class CartPage {
         ).isDisplayed();
     }
 
+
     // Enter email and subscribe
     public void subscribeEmail(String email) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput))
-                .sendKeys(email);
 
-        wait.until(ExpectedConditions.elementToBeClickable(subscribeButton))
-                .click();
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        ).sendKeys(email);
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(subscribeButton)
+        ).click();
     }
 
-    // Verify success message
+
+    // Verify subscription success message
     public boolean isSuccessSubscribeMessageVisible() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(successMessage)
         ).isDisplayed();
     }
+
+
+    // TC12 - Verify both products are added to Cart
+    public boolean areBothProductsVisible() {
+
+        boolean firstVisible = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(firstProduct)
+        ).isDisplayed();
+
+        boolean secondVisible = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(secondProduct)
+        ).isDisplayed();
+
+        return firstVisible && secondVisible;
+    }
+
+
+    // Get first product name
+    public String getFirstProductName() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(firstProductName)
+        ).getText();
+    }
+
+
+    // Get second product name
+    public String getSecondProductName() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(secondProductName)
+        ).getText();
+    }
+
+
+    // Get first product price
+    public String getFirstProductPrice() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(firstProductPrice)
+        ).getText();
+    }
+
+
+    // Get second product price
+    public String getSecondProductPrice() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(secondProductPrice)
+        ).getText();
+    }
+
+
+    // Get first product quantity
+    public String getFirstProductQuantity() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(firstProductQuantity)
+        ).getText();
+    }
+
+
+    // Get second product quantity
+    public String getSecondProductQuantity() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(secondProductQuantity)
+        ).getText();
+    }
+
+
+    // Get first product total price
+    public String getFirstProductTotal() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(firstProductTotal)
+        ).getText();
+    }
+
+
+    // Get second product total price
+    public String getSecondProductTotal() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(secondProductTotal)
+        ).getText();
+    }
+
 }
