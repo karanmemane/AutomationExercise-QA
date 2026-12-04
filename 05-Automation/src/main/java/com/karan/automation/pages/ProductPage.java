@@ -63,7 +63,8 @@ public class ProductPage {
 
         private By continueShoppingButton = By.xpath("//button[normalize-space()='Continue Shopping']");
 
-        private By viewCartButton = By.xpath("//a[normalize-space()='View Cart']");
+        private By viewCartButton =
+        By.cssSelector("#cartModal a[href='/view_cart']");
 
         private By viewProductButton = By
                         .xpath("/html/body/section[2]/div/div/div[2]/div[1]/div[2]/div/div[2]/ul/li/a");
@@ -192,6 +193,11 @@ public class ProductPage {
                 actions.moveToElement(product).perform();
 
                 clickAddToCart(addToCartProduct1);
+
+                // Wait until the Add to Cart confirmation modal appears
+                wait.until(
+                                ExpectedConditions.visibilityOfElementLocated(
+                                                By.id("cartModal")));
         }
 
         // Test Case 12 - Continue Shopping
@@ -245,5 +251,4 @@ public class ProductPage {
                                 "arguments[0].click();", button);
         }
 
-        
 }

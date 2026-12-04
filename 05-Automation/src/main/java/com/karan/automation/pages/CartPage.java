@@ -56,7 +56,9 @@ public class CartPage {
         private By firstProductTotal = By.xpath("//*[@id='product-1']//td[@class='cart_total']/p");
 
         private By secondProductTotal = By.xpath("//*[@id='product-2']//td[@class='cart_total']/p");
-
+        private By proceedToCheckoutButton = By.xpath("//*[@id=\'do_action\']/div[1]/div/div/a");
+        private By registerAndLoginButton = By.xpath("//*[@id=\'checkoutModal\']/div/div/div[2]/p[2]/a/u");
+        private By addressDetails = By.xpath("//*[@id=\"cart_items\"]/div/div[2]/h2");
         // Verify cart page
         public boolean isCartHeadingVisible() {
                 return wait.until(
@@ -167,6 +169,22 @@ public class CartPage {
                                 ExpectedConditions.visibilityOfElementLocated(firstProductQuantity)).getText();
         }
 
-        
+        public void clickProceedToCheckout() {
+
+                wait.until(
+                                ExpectedConditions.elementToBeClickable(proceedToCheckoutButton)).click();
+        }
+
+        public void clickRegisterAndLogin() {
+
+                wait.until(
+                                ExpectedConditions.elementToBeClickable(registerAndLoginButton)).click();
+        }
+
+        public void addressDetails() {
+                
+        }
+
+
 
 }

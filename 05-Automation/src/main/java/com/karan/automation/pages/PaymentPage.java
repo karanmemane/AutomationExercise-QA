@@ -1,0 +1,84 @@
+
+package com.karan.automation.pages;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class PaymentPage {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    public PaymentPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    // Payment Page Locators
+    private By nameOnCardField = By.name("name_on_card");
+    private By cardNumberField = By.name("card_number");
+    private By cvcField = By.name("cvc");
+    private By expiryMonthField = By.name("expiry_month");
+    private By expiryYearField = By.name("expiry_year");
+
+    private By payAndConfirmOrderButton = By.id("submit");
+
+    private By orderConfirmationMessage =
+            By.xpath("//*[@id='form']/div/div/div/p");
+
+    private By continueButton =
+            By.xpath("//*[@id='form']/div/div/div/div/a");
+
+    // Enter Name on Card
+    public void enterNameOnCard(String name) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(nameOnCardField))
+                .sendKeys(name);
+    }
+
+    // Enter Card Number
+    public void enterCardNumber(String cardNumber) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(cardNumberField))
+                .sendKeys(cardNumber);
+    }
+
+    // Enter CVC
+    public void enterCVC(String cvc) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(cvcField))
+                .sendKeys(cvc);
+    }
+
+    // Enter Expiry Month
+    public void enterExpiryMonth(String expiryMonth) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(expiryMonthField))
+                .sendKeys(expiryMonth);
+    }
+
+    // Enter Expiry Year
+    public void enterExpiryYear(String expiryYear) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(expiryYearField))
+                .sendKeys(expiryYear);
+    }
+
+    // Click Pay and Confirm Order
+    public void clickPayAndConfirmOrder() {
+        wait.until(ExpectedConditions.elementToBeClickable(payAndConfirmOrderButton))
+                .click();
+    }
+
+    // Verify Order Confirmation
+    public boolean isOrderConfirmationMessageVisible() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(orderConfirmationMessage)
+        ).isDisplayed();
+    }
+
+    // Click Continue
+    public void clickContinueButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(continueButton))
+                .click();
+    }
+}

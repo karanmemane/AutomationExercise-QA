@@ -20,10 +20,8 @@ public class SignupPage {
 
     // Signup form locators
     private By signupButton = By.cssSelector("[data-qa='signup-button']");
-    private By newUserSignupHeading =
-        By.xpath("//h2[normalize-space()='New User Signup!']");
-    private By accountInformationHeading =
-        By.xpath("//b[normalize-space()='Enter Account Information']");
+    private By newUserSignupHeading = By.xpath("//h2[normalize-space()='New User Signup!']");
+    private By accountInformationHeading = By.xpath("//b[normalize-space()='Enter Account Information']");
 
     // Personal information locators
     private By titleMr = By.id("id_gender1");
@@ -50,8 +48,7 @@ public class SignupPage {
     private By mobileNumberField = By.id("mobile_number");
 
     // Account submission locator
-    private By createAccountButton =
-        By.cssSelector("[data-qa='create-account']");
+    private By createAccountButton = By.cssSelector("[data-qa='create-account']");
 
     // Constructor
     public SignupPage(WebDriver driver) {
@@ -63,10 +60,9 @@ public class SignupPage {
     public boolean isNewUserSignupVisible() {
         try {
             return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                    newUserSignupHeading
-                )
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(
+                            newUserSignupHeading))
+                    .isDisplayed();
 
         } catch (TimeoutException e) {
             return false;
@@ -76,46 +72,39 @@ public class SignupPage {
     // Enter registration name
     public void registerUserName(String name) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(By.name("name"))
-        ).sendKeys(name);
+                ExpectedConditions.visibilityOfElementLocated(By.name("name"))).sendKeys(name);
     }
 
     // Enter registration email
     public void registerUserEmail(String email) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("[data-qa='signup-email']")
-            )
-        ).sendKeys(email);
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-qa='signup-email']")))
+                .sendKeys(email);
     }
 
     // Click Signup button
     public void clickSignupButton() {
 
         WebElement button = wait.until(
-            ExpectedConditions.presenceOfElementLocated(signupButton)
-        );
+                ExpectedConditions.presenceOfElementLocated(signupButton));
 
         ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            button
-        );
+                "arguments[0].scrollIntoView({block: 'center'});",
+                button);
 
         try {
             wait.until(
-                ExpectedConditions.elementToBeClickable(signupButton)
-            ).click();
+                    ExpectedConditions.elementToBeClickable(signupButton)).click();
 
         } catch (ElementClickInterceptedException e) {
 
             System.out.println(
-                "Signup button click intercepted. Trying JavaScript click."
-            );
+                    "Signup button click intercepted. Trying JavaScript click.");
 
             ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].click();",
-                button
-            );
+                    "arguments[0].click();",
+                    button);
         }
     }
 
@@ -123,10 +112,9 @@ public class SignupPage {
     public boolean isAccountInformationVisible() {
         try {
             return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                    accountInformationHeading
-                )
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(
+                            accountInformationHeading))
+                    .isDisplayed();
 
         } catch (TimeoutException e) {
             return false;
@@ -136,51 +124,42 @@ public class SignupPage {
     // Select title: Mr
     public void selectTitleMr() {
         wait.until(
-            ExpectedConditions.elementToBeClickable(titleMr)
-        ).click();
+                ExpectedConditions.elementToBeClickable(titleMr)).click();
     }
 
     // Select title: Mrs
     public void selectTitleMrs() {
         wait.until(
-            ExpectedConditions.elementToBeClickable(titleMrs)
-        ).click();
+                ExpectedConditions.elementToBeClickable(titleMrs)).click();
     }
 
     // Enter password
     public void enterPassword(String password) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(passwordField)
-        ).sendKeys(password);
+                ExpectedConditions.visibilityOfElementLocated(passwordField)).sendKeys(password);
     }
 
     // Select birth day
     public void selectDay(String day) {
         Select select = new Select(
-            wait.until(
-                ExpectedConditions.visibilityOfElementLocated(dayDropdown)
-            )
-        );
+                wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(dayDropdown)));
         select.selectByValue(day);
     }
 
     // Select birth month
     public void selectMonth(String month) {
         Select select = new Select(
-            wait.until(
-                ExpectedConditions.visibilityOfElementLocated(monthDropdown)
-            )
-        );
+                wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(monthDropdown)));
         select.selectByValue(month);
     }
 
     // Select birth year
     public void selectYear(String year) {
         Select select = new Select(
-            wait.until(
-                ExpectedConditions.visibilityOfElementLocated(yearDropdown)
-            )
-        );
+                wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(yearDropdown)));
         select.selectByValue(year);
     }
 
@@ -197,99 +176,84 @@ public class SignupPage {
     // Enter first name
     public void enterFirstName(String firstName) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(firstNameField)
-        ).sendKeys(firstName);
+                ExpectedConditions.visibilityOfElementLocated(firstNameField)).sendKeys(firstName);
     }
 
     // Enter last name
     public void enterLastName(String lastName) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(lastNameField)
-        ).sendKeys(lastName);
+                ExpectedConditions.visibilityOfElementLocated(lastNameField)).sendKeys(lastName);
     }
 
     // Enter company
     public void enterCompany(String company) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(companyField)
-        ).sendKeys(company);
+                ExpectedConditions.visibilityOfElementLocated(companyField)).sendKeys(company);
     }
 
     // Enter address
     public void enterAddress(String address) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(addressField)
-        ).sendKeys(address);
+                ExpectedConditions.visibilityOfElementLocated(addressField)).sendKeys(address);
     }
 
     // Enter second address
     public void enterAddress2(String address2) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(address2Field)
-        ).sendKeys(address2);
+                ExpectedConditions.visibilityOfElementLocated(address2Field)).sendKeys(address2);
     }
 
     // Select country
     public void selectCountry(String country) {
         Select select = new Select(
-            wait.until(
-                ExpectedConditions.visibilityOfElementLocated(countryDropdown)
-            )
-        );
+                wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(countryDropdown)));
         select.selectByVisibleText(country);
     }
 
     // Enter state
     public void enterState(String state) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(stateField)
-        ).sendKeys(state);
+                ExpectedConditions.visibilityOfElementLocated(stateField)).sendKeys(state);
     }
 
     // Enter city
     public void enterCity(String city) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(cityField)
-        ).sendKeys(city);
+                ExpectedConditions.visibilityOfElementLocated(cityField)).sendKeys(city);
     }
 
     // Enter zipcode
     public void enterZipcode(String zipcode) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(zipcodeField)
-        ).sendKeys(zipcode);
+                ExpectedConditions.visibilityOfElementLocated(zipcodeField)).sendKeys(zipcode);
     }
 
     // Enter mobile number
     public void enterMobileNumber(String mobileNumber) {
         wait.until(
-            ExpectedConditions.visibilityOfElementLocated(mobileNumberField)
-        ).sendKeys(mobileNumber);
+                ExpectedConditions.visibilityOfElementLocated(mobileNumberField)).sendKeys(mobileNumber);
     }
 
     // Click Create Account button
     public void clickCreateAccountButton() {
 
         WebElement button = wait.until(
-            ExpectedConditions.presenceOfElementLocated(createAccountButton)
-        );
+                ExpectedConditions.presenceOfElementLocated(createAccountButton));
 
         ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            button
-        );
+                "arguments[0].scrollIntoView({block: 'center'});",
+                button);
 
         try {
             wait.until(
-                ExpectedConditions.elementToBeClickable(createAccountButton)
-            ).click();
+                    ExpectedConditions.elementToBeClickable(createAccountButton)).click();
 
         } catch (ElementClickInterceptedException e) {
 
             ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].click();",
-                button
-            );
+                    "arguments[0].click();",
+                    button);
         }
     }
 
@@ -297,44 +261,46 @@ public class SignupPage {
     private void clickCheckbox(By locator) {
 
         WebElement checkbox = wait.until(
-            ExpectedConditions.presenceOfElementLocated(locator)
-        );
+                ExpectedConditions.presenceOfElementLocated(locator));
 
         ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            checkbox
-        );
+                "arguments[0].scrollIntoView({block: 'center'});",
+                checkbox);
 
         if (!checkbox.isSelected()) {
             try {
                 wait.until(
-                    ExpectedConditions.elementToBeClickable(locator)
-                ).click();
+                        ExpectedConditions.elementToBeClickable(locator)).click();
 
             } catch (ElementClickInterceptedException e) {
 
                 ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].click();",
-                    checkbox
-                );
+                        "arguments[0].click();",
+                        checkbox);
             }
         }
     }
 
     public boolean isEmailAlreadyExistVisible() {
-        By emailAlreadyExistMessage =
-            By.cssSelector("#form > div > div.row > div:nth-child(3) > div > form > p");
+        By emailAlreadyExistMessage = By.cssSelector("#form > div > div.row > div:nth-child(3) > div > form > p");
 
         try {
             return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                    emailAlreadyExistMessage
-                )
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(
+                            emailAlreadyExistMessage))
+                    .isDisplayed();
 
         } catch (TimeoutException e) {
             return false;
         }
+    }
+
+    // Enter registration email
+    public void enterEmail(String email) {
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-qa='signup-email']")))
+                .sendKeys(email);
     }
 
 }

@@ -28,6 +28,7 @@ public class HomePage {
     private By successSubscribe = By.id("success-subscribe");
     private By cartLink = By.xpath("//*[@id='header']/div/div/div/div[2]/div/ul/li[3]/a");
     private By firstProductViewButton = By.xpath("//a[@href='/product_details/1']");
+    private By deleteAccountButton = By.cssSelector("#header > div > div > div > div.col-sm-8 > div > ul > li:nth-child(5) > a");
 
     // Constructor
     public HomePage(WebDriver driver) {
@@ -72,6 +73,15 @@ public class HomePage {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].click();", products);
     }
+
+    public void clickDeleteAccount() {
+
+    WebElement deleteAccount = wait.until(
+            ExpectedConditions.elementToBeClickable(deleteAccountButton)
+    );
+
+    deleteAccount.click();
+}
 
     // Verify Subscription Heading
     public boolean isSubscriptionHeadingVisible() {
