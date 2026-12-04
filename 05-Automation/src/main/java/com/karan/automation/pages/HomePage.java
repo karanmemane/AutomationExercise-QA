@@ -27,6 +27,7 @@ public class HomePage {
     private By sendButton = By.cssSelector("#subscribe button");
     private By successSubscribe = By.id("success-subscribe");
     private By cartLink = By.xpath("//*[@id='header']/div/div/div/div[2]/div/ul/li[3]/a");
+    private By firstProductViewButton = By.xpath("//a[@href='/product_details/1']");
 
     // Constructor
     public HomePage(WebDriver driver) {
@@ -41,12 +42,12 @@ public class HomePage {
 
     // Verify Home Page
     public boolean isHomePageVisible() {
-    String actualTitle = driver.getTitle();
+        String actualTitle = driver.getTitle();
 
-    System.out.println("Actual Page Title: " + actualTitle);
+        System.out.println("Actual Page Title: " + actualTitle);
 
-    return actualTitle.contains("Automation Exercise");
-}
+        return actualTitle.contains("Automation Exercise");
+    }
 
     // Click Signup / Login
     public void clickSignupLogin() {
@@ -75,8 +76,7 @@ public class HomePage {
     // Verify Subscription Heading
     public boolean isSubscriptionHeadingVisible() {
         return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(subscriptionHeading)
-        ).isDisplayed();
+                ExpectedConditions.visibilityOfElementLocated(subscriptionHeading)).isDisplayed();
     }
 
     // Enter Subscription Email
@@ -100,8 +100,7 @@ public class HomePage {
     // Verify Subscription Success Message
     public boolean successSubscribeMessageVisible() {
         return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(successSubscribe)
-        ).isDisplayed();
+                ExpectedConditions.visibilityOfElementLocated(successSubscribe)).isDisplayed();
     }
 
     public void clickCartLink() {
@@ -111,9 +110,19 @@ public class HomePage {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].click();", cart);
     }
+
     // Scroll to Footer
     public void scrollToFooter() {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
+    }
+
+    // TC13 - Click View Product for first product
+    public void clickFirstProductViewProduct() {
+
+        WebElement viewProduct = wait.until(
+                ExpectedConditions.elementToBeClickable(firstProductViewButton));
+
+        viewProduct.click();
     }
 }
