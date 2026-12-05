@@ -20,37 +20,40 @@ public class TestCaseTest04 extends BaseTest {
         LogoutPage logoutPage = new LogoutPage(driver);
 
         System.out.println(
-            "Test Case 04: Verify that a user can log in and logout successfully."
-        );
+                "Test Case 04: Verify that a user can log in and logout successfully.");
 
         homePage.openHomePage();
 
         Assert.assertTrue(
-            homePage.isHomePageVisible(),
-            "Home page is not visible!"
-        );
+                homePage.isHomePageVisible(),
+                "Home page is not visible!");
 
         homePage.clickSignupLogin();
 
         Assert.assertTrue(
-            loginPage.isLoginHeadingVisible(),
-            "Login heading is not visible!"
-        );
+                loginPage.isLoginHeadingVisible(),
+                "Login heading is not visible!");
 
-        loginPage.enterLoginEmail("karan1test@mail.com");
+        loginPage.enterLoginEmail("karan123test@mail.com");
         loginPage.enterLoginPassword("12345");
         loginPage.clickLoginButton();
 
         Assert.assertTrue(
-            accountPage.isLoggedInAsUser("Karan Test"),
-            "Logged in as Karan Test is not visible!"
-        );
+                accountPage.isLoggedInAsUser("Karan Test"),
+                "Logged in as Karan Test is not visible!");
+        System.out.println("Current URL: " + driver.getCurrentUrl());
+
+        System.out.println(
+                "Login error visible: " + loginPage.isLoginErrorVisible());
+
+        System.out.println(
+                "Logged-in username visible: "
+                        + accountPage.isLoggedInAsUser("Karan Test"));
 
         logoutPage.clickLogoutButton();
 
         Assert.assertTrue(
-            loginPage.isLoginHeadingVisible(),
-            "Login page is not visible after logout!"
-        );
+                loginPage.isLoginHeadingVisible(),
+                "Login page is not visible after logout!");
     }
 }

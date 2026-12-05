@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Automation Exercise Test Suite" parallel="false">
+    <test name="Automation Exercise Test Cases">
+        <classes>
+            <class name="com.karan.automation.tests.TestCaseTest01"/>
+            <class name="com.karan.automation.tests.TestCaseTest02"/>
+            <class name="com.karan.automation.tests.TestCaseTest03"/>
+            <class name="com.karan.automation.tests.TestCaseTest04"/>
+            <class name="com.karan.automation.tests.TestCaseTest05"/>
+            <class name="com.karan.automation.tests.TestCaseTest06"/>
+            <class name="com.karan.automation.tests.TestCaseTest07"/>
+            <class name="com.karan.automation.tests.TestCaseTest08"/>
+            <class name="com.karan.automation.tests.TestCaseTest09"/>
+            <class name="com.karan.automation.tests.TestCaseTest10"/>
+            <class name="com.karan.automation.tests.TestCaseTest11"/>
+            <class name="com.karan.automation.tests.TestCaseTest12"/>
+            <class name="com.karan.automation.tests.TestCaseTest13"/>
+            <class name="com.karan.automation.tests.TestCaseTest14"/>
+            <class name="com.karan.automation.tests.TestCaseTest15"/>
+        </classes>
+    </test>
+</suite>

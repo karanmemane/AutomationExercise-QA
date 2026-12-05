@@ -58,7 +58,7 @@ public class CartPage {
 
         private By secondProductTotal = By.xpath("//*[@id='product-2']//td[@class='cart_total']/p");
         private By proceedToCheckoutButton = By.xpath("//*[@id=\"do_action\"]/div[1]/div/div/a");
-        private By registerAndLoginButton = By.xpath("//*[@id=\'checkoutModal\']/div/div/div[2]/p[2]/a/u");
+        private By registerAndLoginButton = By.cssSelector("#checkoutModal a[href='/login']");
         private By addressDetails = By.xpath("//*[@id=\"cart_items\"]/div/div[2]/h2");
 
         // Verify cart page

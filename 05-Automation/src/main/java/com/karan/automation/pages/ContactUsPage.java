@@ -3,7 +3,10 @@ package com.karan.automation.pages;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -15,7 +18,7 @@ public class ContactUsPage {
     private String pageTitle = "Contact Us - Automation Exercise";
     private String pageUrl = "https://automationexercise.com/contact_us";
 
-    private By getInTouchText = By.xpath("//*[@id='contact-page']/div[3]/div[1]/div/h2");
+    private By getInTouchText = By.xpath("//*[@id='contact-page']/div[2]/div[1]/div/h2");
     private By nameTextArea = By.name("name");
     private By emailTextArea = By.name("email");
     private By subjectTextArea = By.name("subject");
@@ -40,8 +43,7 @@ public class ContactUsPage {
     public boolean isGetInTouchTextVisible() {
         try {
             return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(getInTouchText)
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(getInTouchText)).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -49,31 +51,50 @@ public class ContactUsPage {
 
     public void enterName(String name) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(nameTextArea))
-            .sendKeys(name);
+                .sendKeys(name);
     }
 
     public void enterEmail(String email) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(emailTextArea))
-            .sendKeys(email);
+                .sendKeys(email);
     }
 
     public void enterSubject(String subject) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(subjectTextArea))
-            .sendKeys(subject);
+                .sendKeys(subject);
     }
 
     public void enterYourMessage(String message) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(yourMessageTextArea))
-            .sendKeys(message);
+                .sendKeys(message);
     }
 
     public void uploadFile(String filePath) {
         wait.until(ExpectedConditions.presenceOfElementLocated(chooseFileButton))
-            .sendKeys(filePath);
+                .sendKeys(filePath);
     }
 
     public void clickSubmitButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(submitButton))
-            .click();
+
+        WebElement submitBtn = wait.until(
+                ExpectedConditions.presenceOfElementLocated(submitButton));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                submitBtn);
+
+        try {
+            wait.until(
+                    ExpectedConditions.elementToBeClickable(submitButton))
+                    .click();
+
+        } catch (ElementClickInterceptedException e) {
+
+            System.out.println(
+                    "Submit button intercepted by an overlay. Using JavaScript click.");
+
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].click();", submitBtn);
+        }
     }
 }

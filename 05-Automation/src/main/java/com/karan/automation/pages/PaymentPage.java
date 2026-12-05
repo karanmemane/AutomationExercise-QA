@@ -17,7 +17,7 @@ public class PaymentPage {
 
     public PaymentPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     // Payment Page Locators
@@ -33,10 +33,18 @@ public class PaymentPage {
 
     private By continueButton = By.xpath("//*[@id='form']/div/div/div/div/a");
 
+
     // Enter Name on Card
     public void enterNameOnCard(String name) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(nameOnCardField))
-                .sendKeys(name);
+
+        WebElement nameField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(nameOnCardField));
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(nameOnCardField));
+
+        nameField.clear();
+        nameField.sendKeys(name);
     }
 
     // Enter Card Number

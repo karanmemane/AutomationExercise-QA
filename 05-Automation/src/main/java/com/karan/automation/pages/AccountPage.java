@@ -49,18 +49,19 @@ public class AccountPage {
     public void clickContinueButton() {
 
         WebElement continueBtn = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(continueButton));
+                ExpectedConditions.elementToBeClickable(continueButton));
 
-        // Bring the button into the visible area
+        // Scroll button into view
         JavascriptExecutor js = (JavascriptExecutor) driver;
+
         js.executeScript(
                 "arguments[0].scrollIntoView({block: 'center'});",
                 continueBtn);
 
-        // Click using JavaScript to avoid Google Ads overlay interception
-        js.executeScript("arguments[0].click();", continueBtn);
+        // Use normal Selenium click first
+        continueBtn.click();
 
-        // Wait until navigation to the homepage is complete
+        // Wait for homepage URL
         wait.until(
                 ExpectedConditions.urlToBe("https://automationexercise.com/"));
     }

@@ -15,32 +15,40 @@ public class TestCaseTest02 extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         AccountPage accountPage = new AccountPage(driver);
         System.out.println(
-            "Test Case 02: Verify that an existing user can log in successfully."
-        );
+                "Test Case 02: Verify that an existing user can log in successfully.");
         homePage.openHomePage();
 
         Assert.assertTrue(
-            homePage.isHomePageVisible(),
-            "Home page is not visible!"
-        );
+                homePage.isHomePageVisible(),
+                "Home page is not visible!");
         homePage.clickSignupLogin();
         Assert.assertTrue(
-        loginPage.isLoginHeadingVisible(),
-        "Login to your account heading is not visible!"
-        );
-        loginPage.enterLoginEmail("karanTest12@mail.com");
-        loginPage.enterLoginPassword("karanTest@123");
+                loginPage.isLoginHeadingVisible(),
+                "Login to your account heading is not visible!");
+        loginPage.enterLoginEmail("karan12test@mail.com");
+        loginPage.enterLoginPassword("12345");
         loginPage.clickLoginButton();
+        System.out.println("Current URL: " + driver.getCurrentUrl());
+
+        System.out.println(
+                "Login error visible: " + loginPage.isLoginErrorVisible());
 
         Assert.assertTrue(
-            accountPage.isLoggedInAsUser("Karan Test"),
-            "Logged in as Karan Test is not visible!"
-        );
+                accountPage.isLoggedInAsUser("Karan Test"),
+                "Logged in as Karan Test is not visible!");
+
+        System.out.println("Current URL: " + driver.getCurrentUrl());
+
+        System.out.println(
+                "Login error visible: " + loginPage.isLoginErrorVisible());
+
+        System.out.println(
+                "Logged-in username visible: "
+                        + accountPage.isLoggedInAsUser("Karan Test"));
 
         accountPage.clickDeleteAccount();
         Assert.assertTrue(
-            accountPage.isAccountDeleted(),
-            "ACCOUNT DELETED! message is not visible!"
-        );
+                accountPage.isAccountDeleted(),
+                "ACCOUNT DELETED! message is not visible!");
     }
 }

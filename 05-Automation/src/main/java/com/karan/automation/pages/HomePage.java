@@ -24,7 +24,7 @@ public class HomePage {
     // Subscription Locators
     private By subscriptionHeading = By.xpath("//h2[contains(text(),'Subscription')]");
     private By subscribeEmailBox = By.id("susbscribe_email");
-    private By sendButton = By.cssSelector("#subscribe button");
+    private By subscribeButton = By.id("subscribe");
     private By successSubscribe = By.id("success-subscribe");
     private By cartLink = By.xpath("//*[@id='header']/div/div/div/div[2]/div/ul/li[3]/a");
     private By firstProductViewButton = By.xpath("//a[@href='/product_details/1']");
@@ -110,7 +110,7 @@ public class HomePage {
     // Click Subscribe Button
     public void sendButtonSubscribemail() {
         WebElement button = wait.until(
-                ExpectedConditions.elementToBeClickable(sendButton));
+                ExpectedConditions.elementToBeClickable(subscribeButton));
 
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].click();", button);
