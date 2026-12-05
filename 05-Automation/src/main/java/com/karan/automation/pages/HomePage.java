@@ -77,10 +77,19 @@ public class HomePage {
     public void clickDeleteAccount() {
 
     WebElement deleteAccount = wait.until(
-            ExpectedConditions.elementToBeClickable(deleteAccountButton)
+            ExpectedConditions.visibilityOfElementLocated(deleteAccountButton)
     );
 
-    deleteAccount.click();
+    JavascriptExecutor js = (JavascriptExecutor) driver;
+
+    js.executeScript(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            deleteAccount
+    );
+
+    wait.until(ExpectedConditions.elementToBeClickable(deleteAccount));
+
+    js.executeScript("arguments[0].click();", deleteAccount);
 }
 
     // Verify Subscription Heading

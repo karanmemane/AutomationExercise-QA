@@ -4,7 +4,9 @@ package com.karan.automation.pages;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -27,11 +29,9 @@ public class PaymentPage {
 
     private By payAndConfirmOrderButton = By.id("submit");
 
-    private By orderConfirmationMessage =
-            By.xpath("//*[@id='form']/div/div/div/p");
+    private By orderConfirmationMessage = By.xpath("//*[@id='form']/div/div/div/p");
 
-    private By continueButton =
-            By.xpath("//*[@id='form']/div/div/div/div/a");
+    private By continueButton = By.xpath("//*[@id='form']/div/div/div/div/a");
 
     // Enter Name on Card
     public void enterNameOnCard(String name) {
@@ -65,15 +65,28 @@ public class PaymentPage {
 
     // Click Pay and Confirm Order
     public void clickPayAndConfirmOrder() {
-        wait.until(ExpectedConditions.elementToBeClickable(payAndConfirmOrderButton))
-                .click();
+
+        WebElement button = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        payAndConfirmOrderButton));
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                button);
+
+        wait.until(ExpectedConditions.visibilityOf(button));
+
+        js.executeScript(
+                "arguments[0].click();",
+                button);
     }
 
     // Verify Order Confirmation
     public boolean isOrderConfirmationMessageVisible() {
         return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(orderConfirmationMessage)
-        ).isDisplayed();
+                ExpectedConditions.visibilityOfElementLocated(orderConfirmationMessage)).isDisplayed();
     }
 
     // Click Continue

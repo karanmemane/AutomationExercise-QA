@@ -42,7 +42,7 @@ public class TestCaseTest01 extends BaseTest {
 
         // Step 6: Enter name and email
         signupPage.registerUserName("Karan Test");
-        signupPage.registerUserEmail("karantest1@gmail.com");
+        signupPage.registerUserEmail("karantest12@gmail.com");
 
         // Step 7: Click Signup
         signupPage.clickSignupButton();
