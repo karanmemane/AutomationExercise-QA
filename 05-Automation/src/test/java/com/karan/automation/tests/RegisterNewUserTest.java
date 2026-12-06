@@ -19,9 +19,9 @@ public class RegisterNewUserTest extends BaseTest {
         AccountPage accountPage = new AccountPage(driver);
 
         // Test data
-        String username = "Karan Test";
-        String email = "karan12test@mail.com";
-        String password = "12345";
+        String username = "Karan Test12";
+        String email = "karan1234test@mail.com";
+        String password = "1234567";
 
         System.out.println(
             "Test: Register a New User"
@@ -75,7 +75,7 @@ public class RegisterNewUserTest extends BaseTest {
 
         // Step 12: Fill address information
         signupPage.enterFirstName("Karan");
-        signupPage.enterLastName("Test");
+        signupPage.enterLastName("Test12");
         signupPage.enterCompany("Test Company");
         signupPage.enterAddress("123 Test Street");
         signupPage.enterAddress2("Apt 456");

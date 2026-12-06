@@ -29,18 +29,17 @@ public class PaymentPage {
 
     private By payAndConfirmOrderButton = By.id("submit");
 
-    private By orderConfirmationMessage = By.xpath("//*[@id='form']/div/div/div/p");
+    private By orderConfirmationMessage =
+            By.xpath("//*[@id='form']/div/div/div/p");
 
-    private By continueButton = By.xpath("//*[@id='form']/div/div/div/div/a");
+    private By continueButton =
+            By.xpath("//*[@id='form']/div/div/div/div/a");
 
 
     // Enter Name on Card
     public void enterNameOnCard(String name) {
 
         WebElement nameField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(nameOnCardField));
-
-        wait.until(
                 ExpectedConditions.elementToBeClickable(nameOnCardField));
 
         nameField.clear();
@@ -49,57 +48,82 @@ public class PaymentPage {
 
     // Enter Card Number
     public void enterCardNumber(String cardNumber) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(cardNumberField))
-                .sendKeys(cardNumber);
+
+        WebElement cardField = wait.until(
+                ExpectedConditions.elementToBeClickable(cardNumberField));
+
+        cardField.clear();
+        cardField.sendKeys(cardNumber);
     }
 
     // Enter CVC
     public void enterCVC(String cvc) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(cvcField))
-                .sendKeys(cvc);
+
+        WebElement cvcFieldElement = wait.until(
+                ExpectedConditions.elementToBeClickable(cvcField));
+
+        cvcFieldElement.clear();
+        cvcFieldElement.sendKeys(cvc);
     }
 
     // Enter Expiry Month
     public void enterExpiryMonth(String expiryMonth) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(expiryMonthField))
-                .sendKeys(expiryMonth);
+
+        WebElement monthField = wait.until(
+                ExpectedConditions.elementToBeClickable(expiryMonthField));
+
+        monthField.clear();
+        monthField.sendKeys(expiryMonth);
     }
 
     // Enter Expiry Year
     public void enterExpiryYear(String expiryYear) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(expiryYearField))
-                .sendKeys(expiryYear);
+
+        WebElement yearField = wait.until(
+                ExpectedConditions.elementToBeClickable(expiryYearField));
+
+        yearField.clear();
+        yearField.sendKeys(expiryYear);
     }
 
     // Click Pay and Confirm Order
     public void clickPayAndConfirmOrder() {
 
         WebElement button = wait.until(
-                ExpectedConditions.presenceOfElementLocated(
+                ExpectedConditions.elementToBeClickable(
                         payAndConfirmOrderButton));
 
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-
-        js.executeScript(
+        ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView({block: 'center'});",
                 button);
 
-        wait.until(ExpectedConditions.visibilityOf(button));
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        payAndConfirmOrderButton));
 
-        js.executeScript(
-                "arguments[0].click();",
-                button);
+        button.click();
     }
 
     // Verify Order Confirmation
     public boolean isOrderConfirmationMessageVisible() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(orderConfirmationMessage)).isDisplayed();
+
+        try {
+            return wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            orderConfirmationMessage))
+                    .isDisplayed();
+
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     // Click Continue
     public void clickContinueButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(continueButton))
-                .click();
+
+        WebElement button = wait.until(
+                ExpectedConditions.elementToBeClickable(continueButton));
+
+        button.click();
     }
 }

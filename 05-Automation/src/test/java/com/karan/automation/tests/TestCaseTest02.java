@@ -25,16 +25,20 @@ public class TestCaseTest02 extends BaseTest {
         Assert.assertTrue(
                 loginPage.isLoginHeadingVisible(),
                 "Login to your account heading is not visible!");
-        loginPage.enterLoginEmail("karan12test@mail.com");
-        loginPage.enterLoginPassword("12345");
+        loginPage.enterLoginEmail("karan1234test@mail.com");
+        loginPage.enterLoginPassword("1234567");
         loginPage.clickLoginButton();
+        System.out.println("Current URL: " + driver.getCurrentUrl());
+
+        System.out.println(
+                "Login error: " + loginPage.getLoginErrorMessage());
         System.out.println("Current URL: " + driver.getCurrentUrl());
 
         System.out.println(
                 "Login error visible: " + loginPage.isLoginErrorVisible());
 
         Assert.assertTrue(
-                accountPage.isLoggedInAsUser("Karan Test"),
+                accountPage.isLoggedInAsUser("Karan Test12"),
                 "Logged in as Karan Test is not visible!");
 
         System.out.println("Current URL: " + driver.getCurrentUrl());
@@ -44,9 +48,9 @@ public class TestCaseTest02 extends BaseTest {
 
         System.out.println(
                 "Logged-in username visible: "
-                        + accountPage.isLoggedInAsUser("Karan Test"));
+                        + accountPage.isLoggedInAsUser("Karan Test12"));
 
-        accountPage.clickDeleteAccount();
+        homePage.clickDeleteAccount();
         Assert.assertTrue(
                 accountPage.isAccountDeleted(),
                 "ACCOUNT DELETED! message is not visible!");

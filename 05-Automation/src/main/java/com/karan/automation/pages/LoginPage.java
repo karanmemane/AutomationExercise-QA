@@ -16,27 +16,20 @@ public class LoginPage {
     private WebDriverWait wait;
 
     // Login form locators
-    private By loginHeading =
-            By.xpath("//h2[normalize-space()='Login to your account']");
+    private By loginHeading = By.xpath("//h2[normalize-space()='Login to your account']");
 
-    private By emailField =
-            By.cssSelector("[data-qa='login-email']");
+    private By emailField = By.cssSelector("[data-qa='login-email']");
 
-    private By passwordField =
-            By.cssSelector("[data-qa='login-password']");
+    private By passwordField = By.cssSelector("[data-qa='login-password']");
 
-    private By loginButton =
-            By.cssSelector("[data-qa='login-button']");
+    private By loginButton = By.cssSelector("[data-qa='login-button']");
 
-    private By loginErrorMessage =
-            By.xpath("//p[normalize-space()='Your email or password is incorrect!']");
+    private By loginErrorMessage = By.xpath("//p[normalize-space()='Your email or password is incorrect!']");
 
     // Signup form locators
-    private By signUpName =
-            By.name("name");
+    private By signUpName = By.name("name");
 
-    private By signUpEmail =
-        By.cssSelector("[data-qa='signup-email']");
+    private By signUpEmail = By.cssSelector("[data-qa='signup-email']");
 
     // Constructor
     public LoginPage(WebDriver driver) {
@@ -48,8 +41,7 @@ public class LoginPage {
     public boolean isLoginHeadingVisible() {
         try {
             return wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(loginHeading)
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(loginHeading)).isDisplayed();
 
         } catch (TimeoutException e) {
             return false;
@@ -77,16 +69,14 @@ public class LoginPage {
     // Click Login button
     public void clickLoginButton() {
         wait.until(
-                ExpectedConditions.elementToBeClickable(loginButton)
-        ).click();
+                ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
     // Verify invalid login error
     public boolean isLoginErrorVisible() {
         try {
             return wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(loginErrorMessage)
-            ).isDisplayed();
+                    ExpectedConditions.visibilityOfElementLocated(loginErrorMessage)).isDisplayed();
 
         } catch (TimeoutException e) {
             return false;
@@ -109,5 +99,16 @@ public class LoginPage {
 
         input.clear();
         input.sendKeys(email);
+    }
+
+    // Get login error message
+    public String getLoginErrorMessage() {
+        try {
+            return wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(loginErrorMessage)).getText();
+
+        } catch (TimeoutException e) {
+            return "No login error message found.";
+        }
     }
 }
