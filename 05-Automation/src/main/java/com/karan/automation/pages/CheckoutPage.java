@@ -1,21 +1,14 @@
 package com.karan.automation.pages;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class CheckoutPage {
-
-        private WebDriver driver;
-        private WebDriverWait wait;
+public class CheckoutPage extends BasePage {
 
         // Constructor
         public CheckoutPage(WebDriver driver) {
-                this.driver = driver;
-                this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+                super(driver);
         }
 
         // Address Details
@@ -38,7 +31,7 @@ public class CheckoutPage {
 
         private By commentTextArea = By.xpath("//*[@id=\"ordermsg\"]/textarea");
 
-        private By placeOrderButton = By.xpath("//*[@id=\"cart_items\"]/div/div[7]/a");
+        private By placeOrderButton = By.cssSelector("a[href='/payment']");
 
         // Verify Address Details heading
         // Verify Address Details heading
@@ -124,13 +117,11 @@ public class CheckoutPage {
         }
 
         public void enterComment(String comment) {
-                wait.until(
-                                ExpectedConditions.visibilityOfElementLocated(commentTextArea)).sendKeys(comment);
+                type(commentTextArea, comment);
         }
 
         public void clickPlaceOrder() {
-                wait.until(
-                                ExpectedConditions.elementToBeClickable(placeOrderButton)).click();
+                clickAndBypassVignette(placeOrderButton, "/payment");
         }
 
 }

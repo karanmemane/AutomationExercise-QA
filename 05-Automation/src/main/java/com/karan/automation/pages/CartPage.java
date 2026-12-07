@@ -60,7 +60,8 @@ public class CartPage {
         private By proceedToCheckoutButton = By.xpath("//*[@id=\"do_action\"]/div[1]/div/div/a");
         private By registerAndLoginButton = By.cssSelector("#checkoutModal a[href='/login']");
         private By addressDetails = By.xpath("//*[@id=\"cart_items\"]/div/div[2]/h2");
-
+        private By removeProductButton = By.xpath("//*[@id=\"product-1\"]/td[6]/a");
+        private By emptyCartMessage = By.id("empty_cart");
         // Verify cart page
         public boolean isCartHeadingVisible() {
                 return wait.until(
@@ -191,6 +192,27 @@ public class CartPage {
 
         public void addressDetails() {
 
+        }
+
+        public void removeProduct() {
+
+                WebElement removeButton = wait.until(
+                                ExpectedConditions.elementToBeClickable(removeProductButton));
+
+                wait.until(
+                                ExpectedConditions.elementToBeClickable(removeButton));
+
+                removeButton.click();
+        }
+
+        public boolean isEmptyCartMessageVisible() {
+
+                try {
+                        return wait.until(
+                                        ExpectedConditions.visibilityOfElementLocated(emptyCartMessage)).isDisplayed();
+                } catch (Exception e) {
+                        return false;
+                }
         }
 
 }
