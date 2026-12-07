@@ -40,9 +40,10 @@ public class TestCaseTest01 extends BaseTest {
             "New User Signup heading is not visible!"
         );
 
-        // Step 6: Enter name and email
+        // Step 6: Enter name and unique email
+        String uniqueEmail = "karantest" + System.currentTimeMillis() + "@example.com";
         signupPage.registerUserName("Karan Test");
-        signupPage.registerUserEmail("karantest12@gmail.com");
+        signupPage.registerUserEmail(uniqueEmail);
 
         // Step 7: Click Signup
         signupPage.clickSignupButton();

@@ -5,11 +5,14 @@ import org.testng.Assert;
 import com.karan.automation.pages.HomePage;
 import com.karan.automation.pages.LoginPage;
 import com.karan.automation.pages.AccountPage;
+import com.karan.automation.utils.AccountApiHelper;
+import com.karan.automation.utils.AccountApiHelper.TestUser;
 
 public class TestCaseTest02 extends BaseTest {
 
     @Test
     public void testCase02() {
+        TestUser user = AccountApiHelper.createUniqueUser();
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -25,8 +28,8 @@ public class TestCaseTest02 extends BaseTest {
         Assert.assertTrue(
                 loginPage.isLoginHeadingVisible(),
                 "Login to your account heading is not visible!");
-        loginPage.enterLoginEmail("karan1234test@mail.com");
-        loginPage.enterLoginPassword("1234567");
+        loginPage.enterLoginEmail(user.email());
+        loginPage.enterLoginPassword(user.password());
         loginPage.clickLoginButton();
         System.out.println("Current URL: " + driver.getCurrentUrl());
 
@@ -38,8 +41,8 @@ public class TestCaseTest02 extends BaseTest {
                 "Login error visible: " + loginPage.isLoginErrorVisible());
 
         Assert.assertTrue(
-                accountPage.isLoggedInAsUser("Karan Test12"),
-                "Logged in as Karan Test is not visible!");
+                accountPage.isLoggedInAsUser(user.name()),
+                "Logged in as " + user.name() + " is not visible!");
 
         System.out.println("Current URL: " + driver.getCurrentUrl());
 
@@ -48,7 +51,7 @@ public class TestCaseTest02 extends BaseTest {
 
         System.out.println(
                 "Logged-in username visible: "
-                        + accountPage.isLoggedInAsUser("Karan Test12"));
+                        + accountPage.isLoggedInAsUser(user.name()));
 
         homePage.clickDeleteAccount();
         Assert.assertTrue(

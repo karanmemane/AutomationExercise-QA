@@ -8,13 +8,17 @@ import com.karan.automation.pages.HomePage;
 import com.karan.automation.pages.LoginPage;
 import com.karan.automation.pages.AccountPage;
 import com.karan.automation.pages.LogoutPage;
+import com.karan.automation.utils.AccountApiHelper;
+import com.karan.automation.utils.AccountApiHelper.TestUser;
 
 public class TestCaseTest04 extends BaseTest {
 
     @Test
     public void testCase04() {
+        TestUser user = AccountApiHelper.createUniqueUser();
 
-        HomePage homePage = new HomePage(driver);
+        try {
+            HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
         AccountPage accountPage = new AccountPage(driver);
         LogoutPage logoutPage = new LogoutPage(driver);
@@ -34,26 +38,29 @@ public class TestCaseTest04 extends BaseTest {
                 loginPage.isLoginHeadingVisible(),
                 "Login heading is not visible!");
 
-        loginPage.enterLoginEmail("karan123test@mail.com");
-        loginPage.enterLoginPassword("12345");
-        loginPage.clickLoginButton();
+            loginPage.enterLoginEmail(user.email());
+            loginPage.enterLoginPassword(user.password());
+            loginPage.clickLoginButton();
 
-        Assert.assertTrue(
-                accountPage.isLoggedInAsUser("Karan Test"),
-                "Logged in as Karan Test is not visible!");
-        System.out.println("Current URL: " + driver.getCurrentUrl());
+            Assert.assertTrue(
+                    accountPage.isLoggedInAsUser(user.name()),
+                    "Logged in as " + user.name() + " is not visible!");
+            System.out.println("Current URL: " + driver.getCurrentUrl());
 
-        System.out.println(
-                "Login error visible: " + loginPage.isLoginErrorVisible());
+            System.out.println(
+                    "Login error visible: " + loginPage.isLoginErrorVisible());
 
-        System.out.println(
-                "Logged-in username visible: "
-                        + accountPage.isLoggedInAsUser("Karan Test"));
+            System.out.println(
+                    "Logged-in username visible: "
+                            + accountPage.isLoggedInAsUser(user.name()));
 
-        logoutPage.clickLogoutButton();
+            logoutPage.clickLogoutButton();
 
-        Assert.assertTrue(
-                loginPage.isLoginHeadingVisible(),
-                "Login page is not visible after logout!");
+            Assert.assertTrue(
+                    loginPage.isLoginHeadingVisible(),
+                    "Login page is not visible after logout!");
+        } finally {
+            AccountApiHelper.deleteUser(user.email(), user.password());
+        }
     }
 }

@@ -11,11 +11,14 @@ import com.karan.automation.pages.ProductPage;
 import com.karan.automation.pages.CartPage;
 import com.karan.automation.pages.CheckoutPage;
 import com.karan.automation.pages.PaymentPage;
+import com.karan.automation.utils.AccountApiHelper;
+import com.karan.automation.utils.AccountApiHelper.TestUser;
 
 public class TestCaseTest16 extends BaseTest {
 
     @Test
     public void testCase16() {
+        TestUser user = AccountApiHelper.createUniqueUser();
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -43,13 +46,13 @@ public class TestCaseTest16 extends BaseTest {
                 "Login heading is not visible!"
         );
 
-        loginPage.enterLoginEmail("karan1234test@mail.com");
-        loginPage.enterLoginPassword("1234567");
+        loginPage.enterLoginEmail(user.email());
+        loginPage.enterLoginPassword(user.password());
         loginPage.clickLoginButton();
 
         // Step 6: Verify logged-in username
         Assert.assertTrue(
-                accountPage.isLoggedInAsUser("Karan Test12"),
+                accountPage.isLoggedInAsUser(user.name()),
                 "User is not logged in!"
         );
 
