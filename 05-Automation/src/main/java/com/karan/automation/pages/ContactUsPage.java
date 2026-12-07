@@ -26,6 +26,7 @@ public class ContactUsPage {
     private By chooseFileButton = By.name("upload_file");
     private By submitButton = By.name("submit");
     private By successMessage = By.xpath("//div[contains(@class,'status') or contains(text(),'Success')]");
+    private By homeButton = By.cssSelector("#form-section a.btn.btn-success");
 
     public ContactUsPage(WebDriver driver) {
         this.driver = driver;
@@ -96,5 +97,22 @@ public class ContactUsPage {
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].click();", submitBtn);
         }
+    }
+
+    public void acceptAlert() {
+        wait.until(ExpectedConditions.alertIsPresent()).accept();
+    }
+
+    public boolean isSuccessMessageVisible() {
+        try {
+            return wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(successMessage)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void clickHomeButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(homeButton)).click();
     }
 }

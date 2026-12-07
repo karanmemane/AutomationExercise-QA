@@ -1,4 +1,5 @@
 package com.karan.automation.tests;
+import java.nio.file.Paths;
 import org.testng.annotations.Test;
 import org.testng.Assert;
 import com.karan.automation.pages.ContactUsPage;
@@ -32,8 +33,27 @@ public class TestCaseTest06 extends BaseTest {
         contactUsPage.enterEmail("karan.test@example.com");
         contactUsPage.enterSubject("Test Subject");
         contactUsPage.enterYourMessage("This is a test message.");
+
+        String filePath = Paths.get("src/test/resources/testdata/contact-us-sample.txt")
+                .toAbsolutePath()
+                .toString();
+        contactUsPage.uploadFile(filePath);
+
         contactUsPage.clickSubmitButton();
-        
+        contactUsPage.acceptAlert();
+
+        Assert.assertTrue(
+            contactUsPage.isSuccessMessageVisible(),
+            "Success message is not visible!"
+        );
+
+        contactUsPage.clickHomeButton();
+
+        Assert.assertTrue(
+            homePage.isHomePageVisible(),
+            "Did not navigate back to Home page!"
+        );
+
         System.out.println("Test Case 6: PASSED");
     }
 }
