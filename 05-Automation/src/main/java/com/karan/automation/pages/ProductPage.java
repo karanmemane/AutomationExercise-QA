@@ -63,8 +63,7 @@ public class ProductPage {
 
         private By continueShoppingButton = By.xpath("//button[normalize-space()='Continue Shopping']");
 
-        private By viewCartButton =
-        By.cssSelector("#cartModal a[href='/view_cart']");
+        private By viewCartButton = By.cssSelector("#cartModal a[href='/view_cart']");
 
         private By viewProductButton = By
                         .xpath("/html/body/section[2]/div/div/div[2]/div[1]/div[2]/div/div[2]/ul/li/a");
@@ -250,5 +249,6 @@ public class ProductPage {
                 ((JavascriptExecutor) driver).executeScript(
                                 "arguments[0].click();", button);
         }
+
 
 }

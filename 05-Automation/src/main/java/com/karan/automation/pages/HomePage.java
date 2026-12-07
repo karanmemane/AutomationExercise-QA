@@ -29,7 +29,6 @@ public class HomePage {
     private By cartLink = By.xpath("//*[@id='header']/div/div/div/div[2]/div/ul/li[3]/a");
     private By firstProductViewButton = By.xpath("//a[@href='/product_details/1']");
     private By deleteAccountButton = By.cssSelector("#header > div > div > div > div.col-sm-8 > div > ul > li:nth-child(5) > a");
-
     // Constructor
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -144,4 +143,5 @@ public class HomePage {
 
         viewProduct.click();
     }
+
 }
