@@ -63,7 +63,7 @@ public class ProductPage {
 
         private By continueShoppingButton = By.xpath("//button[normalize-space()='Continue Shopping']");
 
-        private By viewCartButton = By.cssSelector("#cartModal a[href='/view_cart']");
+        private By viewCartButton = By.xpath("//*[@id=\"cartModal\"]/div/div/div[2]/p[2]/a");
 
         private By viewProductButton = By
                         .xpath("/html/body/section[2]/div/div/div[2]/div[1]/div[2]/div/div[2]/ul/li/a");
@@ -156,13 +156,16 @@ public class ProductPage {
         }
 
         // Verify all searched products
+
+        // Verify all searched products
         public boolean verifyAllSearchedProductsVisible(String keyword) {
 
                 List<WebElement> cards = wait.until(
-                                ExpectedConditions.visibilityOfAllElementsLocatedBy(productCards));
+                                ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                                                By.cssSelector(".features_items .product-image-wrapper")));
 
                 if (cards.isEmpty()) {
-                        System.out.println("No products found for search");
+                        System.out.println("No products found for search.");
                         return false;
                 }
 
@@ -170,12 +173,19 @@ public class ProductPage {
 
                 for (WebElement card : cards) {
 
-                        String text = card.getText().toLowerCase();
+                        String productText = card.getText().toLowerCase().trim();
 
-                        System.out.println("Product: " + text.replace("\n", " | "));
+                        System.out.println(
+                                        "Product Details: " + productText.replace("\n", " | "));
 
-                        if (!card.isDisplayed() || !text.contains(keyword.toLowerCase())) {
-                                System.out.println("FAILED on product: " + text);
+                        if (!card.isDisplayed()) {
+                                System.out.println("Product is not displayed.");
+                                return false;
+                        }
+
+                        if (!productText.contains(keyword.toLowerCase())) {
+                                System.out.println(
+                                                "Product does not match search keyword: " + productText);
                                 return false;
                         }
                 }
@@ -249,6 +259,5 @@ public class ProductPage {
                 ((JavascriptExecutor) driver).executeScript(
                                 "arguments[0].click();", button);
         }
-
 
 }
