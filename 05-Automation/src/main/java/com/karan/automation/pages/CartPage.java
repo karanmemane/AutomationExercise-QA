@@ -62,6 +62,7 @@ public class CartPage {
         private By addressDetails = By.xpath("//*[@id=\"cart_items\"]/div/div[2]/h2");
         private By removeProductButton = By.xpath("//*[@id=\"product-1\"]/td[6]/a");
         private By emptyCartMessage = By.id("empty_cart");
+        private By downloadInvoiceButton = By.xpath("//*[@id=\"form\"]/div/div/div/a");
         // Verify cart page
         public boolean isCartHeadingVisible() {
                 return wait.until(
@@ -215,4 +216,14 @@ public class CartPage {
                 }
         }
 
+        public void clickDownloadInvoice() {
+
+                WebElement downloadButton = wait.until(
+                                ExpectedConditions.elementToBeClickable(downloadInvoiceButton));
+
+                wait.until(
+                                ExpectedConditions.elementToBeClickable(downloadButton));
+
+                downloadButton.click();
+        }
 }

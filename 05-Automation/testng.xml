@@ -24,6 +24,10 @@
             <class name="com.karan.automation.tests.TestCaseTest19"/>
             <class name="com.karan.automation.tests.TestCaseTest20"/>
             <class name="com.karan.automation.tests.TestCaseTest21"/>
+            <class name="com.karan.automation.tests.TestCaseTest22"/>
+            <class name="com.karan.automation.tests.TestCaseTest23"/>
+            <class name="com.karan.automation.tests.TestCaseTest24"/>
+            <class name="com.karan.automation.tests.TestCaseTest25"/>
         </classes>
     </test>
 </suite>

@@ -179,17 +179,54 @@ public class HomePage {
     public boolean isRecommendedProductVisibleInCart(String expectedProduct) {
         // Wait until the cart table rows are visible on the Cart page
         List<WebElement> cartRows = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table[@id='cart_info_table']/tbody/tr"))
-        );
+                ExpectedConditions
+                        .visibilityOfAllElementsLocatedBy(By.xpath("//table[@id='cart_info_table']/tbody/tr")));
 
         // Iterate through each row to check the product name
         for (WebElement row : cartRows) {
             String actualProduct = row.findElement(By.xpath(".//td[@class='cart_description']//a")).getText();
-            
+
             if (actualProduct.equalsIgnoreCase(expectedProduct)) {
                 return true;
             }
         }
         return false;
+    }
+
+    public void scrollToBottom() {
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript(
+                "window.scrollTo(0, document.body.scrollHeight);");
+    }
+
+    public void clickScrollUpArrow() {
+
+        WebElement arrow = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.id("scrollUp")));
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(arrow));
+
+        arrow.click();
+    }
+
+    public boolean isScrollUpTextVisible() {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(10));
+
+        try {
+            WebElement heading = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            By.xpath("//div[@id='slider-carousel']/div/div[1]/div[1]/h2")));
+
+            return heading.isDisplayed();
+
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
