@@ -2,11 +2,13 @@
 package com.karan.automation.pages;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -28,7 +30,10 @@ public class HomePage {
     private By successSubscribe = By.id("success-subscribe");
     private By cartLink = By.xpath("//*[@id='header']/div/div/div/div[2]/div/ul/li[3]/a");
     private By firstProductViewButton = By.xpath("//a[@href='/product_details/1']");
-    private By deleteAccountButton = By.cssSelector("#header > div > div > div > div.col-sm-8 > div > ul > li:nth-child(5) > a");
+    private By deleteAccountButton = By
+            .cssSelector("#header > div > div > div > div.col-sm-8 > div > ul > li:nth-child(5) > a");
+    private By recommendedItemsHeading = By.cssSelector(".recommended_items h2.title");
+
     // Constructor
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -75,21 +80,19 @@ public class HomePage {
 
     public void clickDeleteAccount() {
 
-    WebElement deleteAccount = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(deleteAccountButton)
-    );
+        WebElement deleteAccount = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(deleteAccountButton));
 
-    JavascriptExecutor js = (JavascriptExecutor) driver;
+        JavascriptExecutor js = (JavascriptExecutor) driver;
 
-    js.executeScript(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            deleteAccount
-    );
+        js.executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                deleteAccount);
 
-    wait.until(ExpectedConditions.elementToBeClickable(deleteAccount));
+        wait.until(ExpectedConditions.elementToBeClickable(deleteAccount));
 
-    js.executeScript("arguments[0].click();", deleteAccount);
-}
+        js.executeScript("arguments[0].click();", deleteAccount);
+    }
 
     // Verify Subscription Heading
     public boolean isSubscriptionHeadingVisible() {
@@ -144,4 +147,49 @@ public class HomePage {
         viewProduct.click();
     }
 
+    public boolean isRecommendedItemsHeadingVisible() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(recommendedItemsHeading)).isDisplayed();
+    }
+
+    public void clickRecommendedProductAddToCart() {
+        By recommendedProductAddToCart = By
+                .xpath("//*[@id=\"recommended-item-carousel\"]/div/div[1]/div[2]/div/div/div/a");
+
+        WebElement addToCart = wait.until(
+                ExpectedConditions.elementToBeClickable(recommendedProductAddToCart));
+
+        addToCart.click();
+    }
+
+    public void clickRecommendedProductViewCart() {
+        By recommendedProductViewCart = By.xpath("//*[@id=\"cartModal\"]/div/div/div[2]/p[2]/a/u");
+
+        WebElement viewProduct = wait.until(
+                ExpectedConditions.elementToBeClickable(recommendedProductViewCart));
+
+        viewProduct.click();
+    }
+
+    public void scrollToRecommendedItems() {
+        WebElement element = driver.findElement(By.xpath("//div[@class='recommended_items']"));
+        new Actions(driver).scrollToElement(element).perform();
+    }
+
+    public boolean isRecommendedProductVisibleInCart(String expectedProduct) {
+        // Wait until the cart table rows are visible on the Cart page
+        List<WebElement> cartRows = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//table[@id='cart_info_table']/tbody/tr"))
+        );
+
+        // Iterate through each row to check the product name
+        for (WebElement row : cartRows) {
+            String actualProduct = row.findElement(By.xpath(".//td[@class='cart_description']//a")).getText();
+            
+            if (actualProduct.equalsIgnoreCase(expectedProduct)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
