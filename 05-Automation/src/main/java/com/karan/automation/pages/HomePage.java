@@ -229,4 +229,12 @@ public class HomePage {
             return false;
         }
     }
+
+    public void scrollToTop() {
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript("window.scrollTo(0, 0);");
+
+    }
 }
