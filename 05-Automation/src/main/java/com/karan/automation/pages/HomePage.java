@@ -153,17 +153,23 @@ public class HomePage {
     }
 
     public void clickRecommendedProductAddToCart() {
-        By recommendedProductAddToCart = By
-                .xpath("//*[@id=\"recommended-item-carousel\"]/div/div[1]/div[2]/div/div/div/a");
+
+        By addToCartButton = By.xpath(
+                "//*[@id=\"recommended-item-carousel\"]/div/div[2]/div[2]/div/div/div/a");
 
         WebElement addToCart = wait.until(
-                ExpectedConditions.elementToBeClickable(recommendedProductAddToCart));
+                ExpectedConditions.visibilityOfElementLocated(addToCartButton));
 
-        addToCart.click();
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                addToCart);
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(addToCart)).click();
     }
 
     public void clickRecommendedProductViewCart() {
-        By recommendedProductViewCart = By.xpath("//*[@id=\"cartModal\"]/div/div/div[2]/p[2]/a/u");
+        By recommendedProductViewCart = By.xpath("//*[@id=\'cartModal\']/div/div/div[2]/p[2]/a/u");
 
         WebElement viewProduct = wait.until(
                 ExpectedConditions.elementToBeClickable(recommendedProductViewCart));

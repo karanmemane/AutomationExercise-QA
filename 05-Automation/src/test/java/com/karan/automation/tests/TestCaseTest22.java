@@ -25,7 +25,7 @@ public class TestCaseTest22 extends BaseTest {
         homePage.clickRecommendedProductViewCart();
 
         Assert.assertTrue(
-                homePage.isRecommendedProductVisibleInCart("Men Tshirt"),
+                homePage.isRecommendedProductVisibleInCart("Winter Top"),
                 "Recommended product is not visible in the cart!"
         );
 
