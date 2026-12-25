@@ -246,7 +246,7 @@ public class SignupPage {
                 button);
 
         try {
-            wait.until(
+            wait.until(//*[@id="checkoutModal"]/div/div/div[2]/p[2]/a/u
                     ExpectedConditions.elementToBeClickable(createAccountButton)).click();
 
         } catch (ElementClickInterceptedException e) {
